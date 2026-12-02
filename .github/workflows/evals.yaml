@@ -40,10 +40,10 @@ jobs:
           python -c "import json; rows=[json.loads(x) for x in open('evals/cases.jsonl', encoding='utf-8-sig') if x.strip()]; assert len(rows)==12; print('12 evaluation cases validated')"
 
       - name: Run automated tests
-        run: uv run pytest -v tests tests_mcp
+        run: uv run --no-sync pytest -v tests tests_mcp
 
       - name: Run local evaluation
-        run: uv run python evals/eval_runner.py
+        run: uv run --no-sync python evals/eval_runner.py
 
       - name: Enforce evaluation threshold
         run: |
