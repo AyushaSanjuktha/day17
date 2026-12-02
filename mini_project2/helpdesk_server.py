@@ -11,7 +11,7 @@ from starlette.responses import JSONResponse
 from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
 
-from ai_project_skeleton.policy_rag import retrieve
+from policy_rag import retrieve
 
 load_dotenv()
 
