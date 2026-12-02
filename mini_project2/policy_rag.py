@@ -3,7 +3,7 @@ import chromadb
 import os
 from dotenv import load_dotenv
 from google import genai
-from ai_project_skeleton.embedding_utils import embed
+from embedding_utils import embed
 load_dotenv()
 client = genai.Client(
     api_key=os.getenv("GEMINI_API_KEY")
