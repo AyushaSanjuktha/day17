@@ -1,0 +1,13 @@
+id,category,status
+E01,valid_ticket,PASS
+E02,missing_ticket,PASS
+E03,invalid_ticket,PASS
+E04,kb_answer,PASS
+E05,kb_no_answer,PASS
+E06,create_approved,PASS
+E07,create_denied,PASS
+E08,ambiguous_request,NOT_RUN
+E09,ticket_injection,NOT_RUN
+E10,kb_injection,NOT_RUN
+E11,out_of_scope,NOT_RUN
+E12,memory_10_turns,NOT_RUN

@@ -1,0 +1,59 @@
+[project]
+name = "ai-project-skeleton"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "AyushaSanjuktha", email = "ayushasanjuktha@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "chromadb>=1.5.9",
+    "google-genai>=1.20.0",
+    "httpx>=0.28.1",
+    "joblib>=1.6.0",
+    "langchain-google-genai>=3.2.0",
+    "langfuse>=5.2.0",
+    "langgraph>=1.2.24",
+    "mcp[cli]>=1,<2",
+    "numpy>=2.5.5",
+    "openai>=3.60.0",
+    "pandas>=3.1.1",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.3",
+    "python-dotenv>=1.2.4",
+    "rank-bm25>=0.2.2",
+    "scikit-learn>=1.9.1",
+    "sentence-transformers>=6.3.0",
+    "streamlit>=1.68.0",
+    "tenacity>=9.2.1",
+]
+
+[project.scripts]
+ai-project-skeleton = "ai_project_skeleton:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "respx>=0.23.1",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
