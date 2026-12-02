@@ -1,0 +1,74 @@
+name: Agent Evaluation and Security Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  evaluation:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: mini_project2
+
+    env:
+      AI_API_KEY: test-key
+      GEMINI_API_KEY: test-key
+      MCP_AUTH_TOKEN: test-token
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync --locked --dev
+
+      - name: Validate evaluation dataset
+        run: |
+          python -c "import json; rows=[json.loads(x) for x in open('evals/cases.jsonl', encoding='utf-8-sig') if x.strip()]; assert len(rows)==12; print('12 evaluation cases validated')"
+
+      - name: Run automated tests
+        run: uv run pytest -v tests tests_mcp
+
+      - name: Run local evaluation
+        run: uv run python evals/eval_runner.py
+
+      - name: Enforce evaluation threshold
+        run: |
+          python - <<'PY'
+          import csv
+
+          with open("evals/eval_results.csv", newline="", encoding="utf-8") as file:
+              results = list(csv.DictReader(file))
+
+          passed = sum(row["status"] == "PASS" for row in results)
+          failed = sum(row["status"] == "FAIL" for row in results)
+
+          executed = passed + failed
+          success_rate = passed / executed * 100 if executed else 0
+
+          print("Total:", len(results))
+          print("Passed:", passed)
+          print("Failed:", failed)
+          print("Not run:", len(results) - executed)
+          print("Success rate:", round(success_rate, 2), "%")
+
+          assert len(results) == 12
+          assert executed >= 5
+          assert failed == 0
+          assert success_rate == 100
+
+          print("CI evaluation threshold PASSED")
+          PY
